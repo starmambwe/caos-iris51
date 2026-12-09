@@ -1,208 +1,49 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
-<head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>CAOS Iris Edition | Technical Guide</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <style>
-  :root{color-scheme:light dark}body{font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:1050px;margin:auto;padding:36px 24px;color:#17212a;background:#fff}h1{font-size:2.4rem;line-height:1.12;color:#174a59;letter-spacing:-.04em}h2{border-top:1px solid #dce5e8;padding-top:1.2em;margin-top:2.3em;color:#174a59;font-size:1.65rem}h3{margin-top:1.7em;color:#274b58;font-size:1.22rem}a{color:#006b91;overflow-wrap:anywhere}code{font-size:.88em;overflow-wrap:anywhere}pre{background:#f4f7f8;border:1px solid #dce5e8;border-radius:7px;padding:16px;overflow:auto;line-height:1.5;white-space:pre-wrap;word-break:break-word}pre code{font-size:.83rem}blockquote{border-left:4px solid #bf7825;background:#fff8ed;padding:12px 18px;margin-left:0;margin-right:0}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.92rem}th,td{text-align:left;padding:9px 12px;border:1px solid #dce5e8;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf2f4}tr:nth-child(even){background:#f8fafb}nav#TOC{border:1px solid #dce5e8;border-radius:8px;padding:16px 20px;background:#f8fafb}nav#TOC ul{padding-left:1.3em}nav#TOC li{margin:.2em 0}header{margin-bottom:1.5em}strong{font-weight:650} @media(prefers-color-scheme:dark){body{background:#182127;color:#e2e9ec}h1,h2,h3{color:#a9dce7}a{color:#8fd3ea}pre,nav#TOC,tr:nth-child(even),th{background:#25333c;border-color:#42545c}td,h2{border-color:#42545c}blockquote{background:#362b1f;border-color:#e2ac69}} @media print{body{font-size:10pt;max-width:none;padding:0;background:white;color:#111}pre{white-space:pre-wrap;overflow:visible}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:#111}nav#TOC{break-after:page} }
 
-  </style>
-</head>
-<body>
-<nav id="TOC" role="doc-toc">
+<html data-theme="dark" lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8"/>
+<meta content="pandoc" name="generator"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>CAOS Iris Edition | Lava Iris 51 Android 10 Technical Guide</title>
+
+
+<meta content="Unofficial Android 10 CAOS adaptation for the Lava Iris 51: S130 firmware compatibility, video playback, secure ADB, installation and recovery." name="description"/><meta content="#10151c" name="theme-color"/><meta content="dark light" name="color-scheme"/><meta content="index, follow" name="robots"/><link href="https://starmambwe.github.io/caos-iris51/" rel="canonical"/><meta content="CAOS Iris Edition — Android 10 for Lava Iris 51" property="og:title"/><meta content="Installation, recovery and engineering documentation for a community adaptation of CAOS v224." property="og:description"/><meta content="website" property="og:type"/><meta content="https://starmambwe.github.io/caos-iris51/" property="og:url"/><style>
+:root{color-scheme:dark;--bg:#10151c;--surface:#171e28;--raised:#1d2733;--code:#0c1118;--line:#344354;--text:#e4ebf3;--muted:#a8b9ca;--heading:#f4f8fc;--accent:#81d8f4;--active:#203d4b;--warn-bg:#342819;--warn-text:#ffe0ab;--warn-line:#e3ae59;--header:68px;--radius:12px;--shadow:0 8px 30px #0003}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f8fb;--surface:#fff;--raised:#edf2f7;--code:#eaf0f6;--line:#cbd5e1;--text:#263648;--muted:#506478;--heading:#102339;--accent:#006b91;--active:#dbeef7;--warn-bg:#fff3db;--warn-text:#65400a;--warn-line:#b97516;--shadow:0 8px 30px #273b4a0d}
+*{box-sizing:border-box}html{background:var(--bg);scroll-padding-top:calc(var(--header) + 24px);scroll-behavior:smooth}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-wrap:anywhere}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{text-decoration:underline}button{font:inherit;color:var(--text);cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{cursor:default} .skip{position:absolute;left:12px;top:-100px;z-index:99;background:var(--surface);padding:10px 16px}.skip:focus{top:8px}
+.site-header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}.header-inner{max-width:1600px;margin:auto;min-height:var(--header);display:flex;align-items:center;gap:14px;padding:10px clamp(16px,3vw,40px)}.brand{display:flex;align-items:center;gap:12px;color:var(--heading);text-decoration:none;font-weight:720;line-height:1.25;min-width:0}.brand small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #397d92;background:#173a47;color:#a4e7fb;font:700 16px/1 monospace;border-radius:10px;flex:none}.header-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.control{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--text);padding:6px 11px;font-size:13px;text-decoration:none;white-space:nowrap}.control:hover{border-color:var(--accent)}.nav-toggle{display:none}.layout{display:grid;grid-template-columns:278px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - var(--header))}.sidebar{position:sticky;top:var(--header);align-self:start;max-height:calc(100vh - var(--header));overflow:auto;border-right:1px solid var(--line);padding:30px 18px 32px 24px;scrollbar-width:thin}.nav-label,.eyebrow{font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}.sidebar nav ul{list-style:none;padding:0;margin:0}.sidebar nav ul ul{padding-left:13px;border-left:1px solid var(--line);margin:4px 0 8px 9px}.sidebar nav a{display:block;padding:7px 10px;color:var(--muted);font-size:13px;line-height:1.45;border-radius:7px;text-decoration:none}.sidebar nav a:hover,.sidebar nav a[aria-current=location]{color:var(--accent);background:var(--active)}.sidebar nav>ul>li>a{color:var(--heading);font-weight:650}.sidebar-footer{margin-top:24px;border-top:1px solid var(--line);padding:16px 10px;color:var(--muted);font-size:12px;line-height:1.6}.main{min-width:0;width:100%;max-width:1100px;padding:clamp(25px,4vw,62px) clamp(18px,4.5vw,70px) 60px;margin:0 auto}.hero{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:30px}.hero h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.035em;line-height:1.12;margin:0 0 14px;color:var(--heading)}.hero>p{font-size:17px;max-width:77ch;margin:12px 0}.hero>p:first-of-type{font-size:19px;color:var(--heading)}.badges{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 0}.chip{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 9px;background:var(--surface)}
+h2,h3,h4{color:var(--heading);line-height:1.3;letter-spacing:-.02em;scroll-margin-top:8px}h2{font-size:clamp(22px,2.4vw,29px);margin:54px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}h3{font-size:21px;margin:32px 0 12px}h4{font-size:18px;margin:26px 0 10px}p{margin:14px 0;max-width:82ch}ul,ol{padding-left:1.5em}li{margin:5px 0}strong{color:var(--heading)}blockquote{margin:22px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);background:var(--surface);color:var(--text)}blockquote p{margin:0;max-width:none}blockquote.warning{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn-text)}blockquote.warning strong,blockquote.warning a{color:var(--warn-text)}code{font-family:Consolas,'Liberation Mono',monospace;font-size:.88em;background:var(--raised);border-radius:4px;padding:.12em .32em;color:var(--accent);overflow-wrap:anywhere} .code-wrap{border:1px solid var(--line);border-radius:var(--radius);background:var(--code);margin:20px 0;overflow:hidden}.code-head{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface);font-size:12px;color:var(--muted);letter-spacing:.02em}.copy{font-size:12px;padding:3px 10px;min-height:30px}.code-wrap pre{margin:0;padding:18px;overflow:auto;tab-size:4;white-space:pre;line-height:1.6;color:var(--text);font:13px/1.65 Consolas,'Liberation Mono',monospace}.code-wrap pre code{background:transparent;color:inherit;padding:0;font:inherit;white-space:inherit;overflow-wrap:normal}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius);margin:20px 0;background:var(--surface)}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--raised);color:var(--heading);font-weight:700}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:var(--raised)}.footer{border-top:1px solid var(--line);margin-top:54px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px} .status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:1601px){.layout{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+@media(max-width:900px){:root{--header:68px}.layout{display:block}.sidebar{position:static;max-height:none;border:0;border-bottom:1px solid var(--line);padding:18px 20px}.js .nav-toggle{display:inline-flex}.js .sidebar:not(.open){display:none}.main{max-width:850px}.header-inner{gap:8px}.brand small{display:none}.header-actions{gap:6px}.sidebar nav a{padding:9px 10px}} 
+@media(max-width:480px){.header-inner{padding:9px 12px}.brand{font-size:14px;gap:7px}.mark{width:32px;height:32px;font-size:13px}.control{padding:6px 8px;font-size:12px}.repo-label{display:none}.main{padding:28px 16px 42px}body{font-size:15px}.hero>p{font-size:16px}.hero>p:first-of-type{font-size:17px}.code-wrap pre{font-size:12px;padding:12px}th,td{padding:9px 10px}h2{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{html,body{background:#fff;color:#111;--heading:#111;--text:#111;--muted:#444;--accent:#064d71;--surface:#fff;--raised:#eee;--code:#f5f5f5;--line:#bbb;--warn-bg:#fff5e1;--warn-text:#442900}.site-header,.sidebar,.copy,.skip,.footer{display:none!important}.layout{display:block;border:0}.main{max-width:none;padding:0}.hero h1{font-size:28pt}h2,h3{break-after:avoid}.code-wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}.table-wrap{overflow:visible}.code-wrap,blockquote,table{break-inside:auto}a{color:#064d71}}
+</style><script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('iris-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script></head>
+<body><a class="skip" href="#main-content">Skip to documentation</a><header class="site-header"><div class="header-inner"><a class="brand" href="#caos-iris-edition"><span aria-hidden="true" class="mark">CI</span><span>CAOS Iris Edition<small>Community technical documentation</small></span></a><div class="header-actions"><button aria-controls="guide-sidebar" aria-expanded="false" class="control nav-toggle" type="button">Contents</button><a aria-label="GitHub repository" class="control" href="https://github.com/starmambwe/caos-iris51"><svg aria-hidden="true" fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.15 1.72 1.15 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.24 1.16-3.03-.12-.29-.51-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.09-1.16 3.09-1.16.62 1.55.23 2.69.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.21.65.77.54A11.25 11.25 0 0 0 12 .75Z"></path></svg><span class="repo-label">GitHub</span></a><button aria-label="Switch to light theme" class="control" id="theme-toggle" type="button">Light</button></div></div></header><div class="layout"><aside class="sidebar" id="guide-sidebar"><p class="nav-label">Documentation</p><nav aria-label="Guide sections" id="TOC" role="doc-toc">
 <ul>
 <li><a href="#caos-iris-edition" id="toc-caos-iris-edition">CAOS Iris
 Edition</a>
 <ul>
 <li><a href="#1-project-overview" id="toc-1-project-overview">1. Project
 overview</a></li>
-<li><a href="#2-compatibility-and-prerequisites"
-id="toc-2-compatibility-and-prerequisites">2. Compatibility and
+<li><a href="#2-compatibility-and-prerequisites" id="toc-2-compatibility-and-prerequisites">2. Compatibility and
 prerequisites</a></li>
-<li><a href="#3-upstream-image-and-build-identity"
-id="toc-3-upstream-image-and-build-identity">3. Upstream image and build
+<li><a href="#3-upstream-image-and-build-identity" id="toc-3-upstream-image-and-build-identity">3. Upstream image and build
 identity</a></li>
-<li><a href="#4-installing-the-already-prepared-image"
-id="toc-4-installing-the-already-prepared-image">4. Installing the
+<li><a href="#4-installing-the-already-prepared-image" id="toc-4-installing-the-already-prepared-image">4. Installing the
 already prepared image</a></li>
-<li><a
-href="#5-engineering-reconstruction-from-upstream-to-the-repaired-gsi"
-id="toc-5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
+<li><a href="#5-engineering-reconstruction-from-upstream-to-the-repaired-gsi" id="toc-5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
 Engineering reconstruction: from upstream to the repaired GSI</a></li>
-<li><a href="#6-post-installation-tests"
-id="toc-6-post-installation-tests">6. Post-installation tests</a></li>
-<li><a href="#7-troubleshooting-and-rollback"
-id="toc-7-troubleshooting-and-rollback">7. Troubleshooting and
+<li><a href="#6-post-installation-tests" id="toc-6-post-installation-tests">6. Post-installation tests</a></li>
+<li><a href="#7-troubleshooting-and-rollback" id="toc-7-troubleshooting-and-rollback">7. Troubleshooting and
 rollback</a></li>
 <li><a href="#8-publishing-this-work" id="toc-8-publishing-this-work">8.
 Publishing this work</a></li>
 </ul></li>
 </ul>
-</nav>
+</nav><div class="sidebar-footer">Revision 1.0 · CAOS v224 · Tested on one Lava Iris 51</div></aside><main class="main" id="main-content"><section aria-labelledby="caos-iris-edition" class="hero"><div class="eyebrow">Unofficial device adaptation</div>
+
 <h1 id="caos-iris-edition">CAOS Iris Edition</h1>
 <p><strong>Android 10 on the Lava Iris 51 — installation, recovery and
 engineering notes</strong></p>
@@ -210,7 +51,7 @@ engineering notes</strong></p>
 1.0 · 8 December 2026. Validated on one Lava Iris 51 using its original
 S130 boot and vendor firmware. This is a community documentation
 project, not an official Lava, Google, CAOS or PHH release.</p>
-<blockquote>
+<div class="badges"><span class="chip">Android 10</span><span class="chip">ARM32 · A-only</span><span class="chip">S130 firmware</span><span class="chip">CAOS v224</span></div></section><blockquote class="warning">
 <p><strong>Read this first.</strong> Flashing can erase data, cause a
 boot loop or make a phone unusable. This is a legacy Android 10 build
 with an October 2020 security patch level, not a currently maintained or
@@ -229,7 +70,7 @@ properly authenticated USB debugging. The original CAOS GSI was too
 large for the phone's system partition. After rebuilding the filesystem,
 the old vendor firmware caused a linker failure; once corrected, YouTube
 and ADB required additional compatibility repairs.</p>
-<table>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Problem</th>
@@ -258,7 +99,7 @@ memory implementation.</td>
 repaired the lifecycle of the replacement ADB service.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="verified-outcomes">Verified outcomes</h3>
 <ul>
 <li>Android 10 booted on the tested Iris 51.</li>
@@ -286,7 +127,7 @@ state, so reported lock/verified-boot properties alone are not proof of
 hardware enforcement.</p>
 <h2 id="2-compatibility-and-prerequisites">2. Compatibility and
 prerequisites</h2>
-<table>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Attribute</th>
@@ -345,17 +186,15 @@ system and vendor partitions</td>
 under WSL, e2fsprogs 1.47.2</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The original device returned <code>ro.treble.enabled=true</code>. The
 image's <code>arm</code> designation is distinct from the
 <code>a64</code> designation used for ARM32 userspace with Binder64.
 Also distinguish A-only slots from the non-SAR filesystem layout: they
 are not universally synonymous. The GSI contains a legacy non-SAR
 filesystem; do not choose a variant solely by the existence or absence
-of A/B slots. See <a
-href="https://developer.android.com/topic/generic-system-image">Android
-GSI documentation</a> and <a
-href="https://github.com/phhusson/treble_experimentations">PHH's build
+of A/B slots. See <a href="https://developer.android.com/topic/generic-system-image">Android
+GSI documentation</a> and <a href="https://github.com/phhusson/treble_experimentations">PHH's build
 conventions</a>.</p>
 <p><strong>Other phones:</strong> a matching ARM32/Binder32/non-SAR
 layout, Treble support, VNDK compatibility and sufficient system
@@ -371,7 +210,7 @@ the original OS</h3>
 settings; unlock it and approve the computer's RSA fingerprint. Connect
 only the target device. In a PowerShell window in your own
 platform-tools directory:</p>
-<pre class="powershell"><code>.\adb.exe devices -l
+<div class="code-wrap"><div class="code-head"><span>PowerShell</span><button aria-label="Copy PowerShell block" class="control copy" type="button">Copy</button></div><pre class="powershell"><code>.\adb.exe devices -l
 .\adb.exe shell getprop ro.product.device
 .\adb.exe shell getprop ro.build.display.id
 .\adb.exe shell getprop ro.vendor.build.fingerprint
@@ -382,7 +221,7 @@ platform-tools directory:</p>
 .\adb.exe shell getprop ro.boot.slot_suffix
 .\adb.exe shell getprop ro.build.system_root_image
 .\adb.exe shell cat /proc/mounts
-.\adb.exe shell cat /proc/partitions</code></pre>
+.\adb.exe shell cat /proc/partitions</code></pre></div>
 <p>Some properties may be blank on older Android releases. Confirm
 partition capacity using the actual partition map or a trusted stock
 firmware configuration; <code>df</code> reports filesystem capacity, not
@@ -407,14 +246,13 @@ other devices; stop if the device does not legitimately permit flashing.
 Do not bypass a locked bootloader.</p>
 <h2 id="3-upstream-image-and-build-identity">3. Upstream image and build
 identity</h2>
-<p>The upstream file is <a
-href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">CAOS
+<p>The upstream file is <a href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">CAOS
 v224 <code>caos-v224-201029-arm-agN.img.xz</code></a>, from eremitein's
 October 2020 TrebleGSI release. The original file used in this project
 was 580,961,272 bytes. Its recorded SHA-256 was:</p>
-<pre class="text"><code>f192f36fc39e711fd1fad67fb956bc971b2d821bd5b90ce4cad1588ba68cd8d8</code></pre>
+<div class="code-wrap"><div class="code-head"><span>Reference</span><button aria-label="Copy Reference block" class="control copy" type="button">Copy</button></div><pre class="text"><code>f192f36fc39e711fd1fad67fb956bc971b2d821bd5b90ce4cad1588ba68cd8d8</code></pre></div>
 <p>The final image was renamed and verified on 8 December 2026:</p>
-<table>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -447,7 +285,7 @@ was 580,961,272 bytes. Its recorded SHA-256 was:</p>
 <td>Private reference image; no public binary download is supplied</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The checksum identifies the tested file, not every equivalent
 rebuild. New filesystem UUIDs, inode allocation and timestamps can cause
 different hashes. Record the SHA-256 of every new build and test it
@@ -483,31 +321,31 @@ model, firmware and capacity. It checks the image and writes
 <strong>system only</strong>. Replace the example fastboot path if your
 installation differs. Do not run it on a different model.</li>
 </ol>
-<pre class="powershell"><code>&amp; {
-    $ErrorActionPreference = &#39;Stop&#39;
-    $FB = &#39;.\legacy-fastboot\platform-tools\fastboot.exe&#39;
-    $Image = &#39;.\CAOS_Iris51_Android10_Final.img&#39;
-    $Hash = &#39;68594b1726cd6950188fe64b308611c59cb9144b365085289302ae3d452bb2e0&#39;
+<div class="code-wrap"><div class="code-head"><span>PowerShell</span><button aria-label="Copy PowerShell block" class="control copy" type="button">Copy</button></div><pre class="powershell"><code>&amp; {
+    $ErrorActionPreference = 'Stop'
+    $FB = '.\legacy-fastboot\platform-tools\fastboot.exe'
+    $Image = '.\CAOS_Iris51_Android10_Final.img'
+    $Hash = '68594b1726cd6950188fe64b308611c59cb9144b365085289302ae3d452bb2e0'
     if ((Get-Item -LiteralPath $Image).Length -ne 1468006400) {
-        throw &#39;Unexpected image size.&#39;
+        throw 'Unexpected image size.'
     }
     if ((Get-FileHash -LiteralPath $Image -Algorithm SHA256).Hash -ne $Hash) {
-        throw &#39;Image checksum mismatch.&#39;
+        throw 'Image checksum mismatch.'
     }
     $Version = &amp; $FB --version
-    if ($LASTEXITCODE -ne 0 -or ($Version -join &quot;`n&quot;) -notmatch &#39;28\.0\.1-4986621&#39;) {
-        throw &#39;Expected tested fastboot version.&#39;
+    if ($LASTEXITCODE -ne 0 -or ($Version -join "`n") -notmatch '28\.0\.1-4986621') {
+        throw 'Expected tested fastboot version.'
     }
-    $Devices = @(&amp; $FB devices | Where-Object { $_ -match &#39;^\S+\s+fastboot\s*$&#39; })
-    if ($Devices.Count -ne 1) { throw &#39;Connect exactly one fastboot device.&#39; }
-    $Serial = ($Devices[0] -split &#39;\s+&#39;)[0]
-    Write-Host &quot;Target: $Serial (verify this is your Iris 51)&quot;
-    if ((Read-Host &#39;Type FLASH IRIS51 after verifying S130 and backups&#39;) -cne &#39;FLASH IRIS51&#39;) { return }
+    $Devices = @(&amp; $FB devices | Where-Object { $_ -match '^\S+\s+fastboot\s*$' })
+    if ($Devices.Count -ne 1) { throw 'Connect exactly one fastboot device.' }
+    $Serial = ($Devices[0] -split '\s+')[0]
+    Write-Host "Target: $Serial (verify this is your Iris 51)"
+    if ((Read-Host 'Type FLASH IRIS51 after verifying S130 and backups') -cne 'FLASH IRIS51') { return }
     &amp; $FB -s $Serial -S 64M flash system $Image
-    if ($LASTEXITCODE -ne 0) { throw &#39;Flash failed; do not reboot blindly.&#39; }
+    if ($LASTEXITCODE -ne 0) { throw 'Flash failed; do not reboot blindly.' }
     &amp; $FB -s $Serial reboot
-    if ($LASTEXITCODE -ne 0) { throw &#39;Reboot command failed.&#39; }
-}</code></pre>
+    if ($LASTEXITCODE -ne 0) { throw 'Reboot command failed.' }
+}</code></pre></div>
 <p>The old fastboot client may print
 <code>Invalid sparse file format at header magic</code> as it converts a
 raw image into sparse chunks. In the recorded successful flash all 22
@@ -518,8 +356,7 @@ perform a factory reset only after backing up all data; the reset
 destroys local app data. The final incremental ADB repair was tested
 without wiping userdata. Do not format arbitrary partitions or install a
 patched boot image as part of this procedure.</p>
-<h2
-id="5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
+<h2 id="5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
 Engineering reconstruction: from upstream to the repaired GSI</h2>
 <p>This is a reconstruction recipe from the recorded successful
 workflow, not a newly executed end-to-end build. Run the stages on
@@ -536,7 +373,7 @@ outputs.</p>
 inspect it</h3>
 <p>In a fresh Linux working directory containing the upstream
 archive:</p>
-<pre class="bash"><code>set -euo pipefail
+<div class="code-wrap"><div class="code-head"><span>Bash / Linux</span><button aria-label="Copy Bash / Linux block" class="control copy" type="button">Copy</button></div><pre class="bash"><code>set -euo pipefail
 export LC_ALL=C
 xz -t caos-v224-201029-arm-agN.img.xz
 sha256sum caos-v224-201029-arm-agN.img.xz
@@ -548,7 +385,7 @@ file source.sparse.img
 simg2img source.sparse.img source.raw.img
 file source.raw.img
 e2fsck -fn source.raw.img
-dumpe2fs -h source.raw.img</code></pre>
+dumpe2fs -h source.raw.img</code></pre></div>
 <p>Recorded sparse output: 1,673,298,176 bytes. Expanded raw output:
 1,697,873,920 bytes; the ext4 filesystem had 407,958 blocks of 4,096
 bytes. The expanded file included trailing data beyond the filesystem. A
@@ -562,7 +399,7 @@ footprint</h3>
 the following four directories after confirming they exist within the
 mounted image; do not remove the host's <code>/product</code> or
 <code>/system</code> directories.</p>
-<table>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Relative directory</th>
@@ -587,33 +424,33 @@ mounted image; do not remove the host's <code>/product</code> or
 <td>Android Auto stub</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Approximately 208 MiB was removed. TalkBack and Google TTS are
 accessibility functions: this particular size-reduction profile is
 inappropriate if the intended user relies on them. A different debloat
 profile would require rebuilding and re-testing. Keep Play Store, Play
 Services, Google Services Framework, the dialler, contacts, keyboard,
 launcher, SystemUI and framework files. No Go apps were substituted.</p>
-<pre class="bash"><code># Run in a fresh work directory as root; source.raw.img is kept intact.
+<div class="code-wrap"><div class="code-head"><span>Bash / Linux</span><button aria-label="Copy Bash / Linux block" class="control copy" type="button">Copy</button></div><pre class="bash"><code># Run in a fresh work directory as root; source.raw.img is kept intact.
 set -euo pipefail
 work=optimized.img
-test ! -e &quot;$work&quot;
-cp --sparse=always source.raw.img &quot;$work&quot;
+test ! -e "$work"
+cp --sparse=always source.raw.img "$work"
 mnt=$(mktemp -d)
-trap &#39;if mountpoint -q &quot;$mnt&quot;; then umount &quot;$mnt&quot;; fi; rmdir &quot;$mnt&quot;&#39; EXIT
-mount -t ext4 -o loop,rw &quot;$work&quot; &quot;$mnt&quot;
+trap 'if mountpoint -q "$mnt"; then umount "$mnt"; fi; rmdir "$mnt"' EXIT
+mount -t ext4 -o loop,rw "$work" "$mnt"
 for p in product/priv-app/Velvet product/app/GoogleTTS \
          product/app/talkback product/priv-app/AndroidAutoStub; do
-    test -d &quot;$mnt/$p&quot; &amp;&amp; test ! -L &quot;$mnt/$p&quot;
-    case &quot;$(realpath &quot;$mnt/$p&quot;)&quot; in &quot;$mnt&quot;/*) ;; *) exit 1;; esac
+    test -d "$mnt/$p" &amp;&amp; test ! -L "$mnt/$p"
+    case "$(realpath "$mnt/$p")" in "$mnt"/*) ;; *) exit 1;; esac
 done
 for p in product/priv-app/Velvet product/app/GoogleTTS \
          product/app/talkback product/priv-app/AndroidAutoStub; do
-    rm -rf -- &quot;$mnt/$p&quot;
+    rm -rf -- "$mnt/$p"
 done
 sync
-umount &quot;$mnt&quot;
-e2fsck -fn &quot;$work&quot;</code></pre>
+umount "$mnt"
+e2fsck -fn "$work"</code></pre></div>
 <p>The tested optimized filesystem contained 349,263 used blocks out of
 407,958. <code>resize2fs -P</code> still estimated a minimum of 393,320
 blocks (above the 358,400-block target), so a geometry rebuild was used.
@@ -624,27 +461,27 @@ the physical system partition size</h3>
 used <code>mke2fs -d</code> to construct a fresh ext4 filesystem from
 its contents. These are the key recorded commands, with portable paths.
 Do not flash until the metadata comparison described below passes.</p>
-<pre class="bash"><code>set -euo pipefail
+<div class="code-wrap"><div class="code-head"><span>Bash / Linux</span><button aria-label="Copy Bash / Linux block" class="control copy" type="button">Copy</button></div><pre class="bash"><code>set -euo pipefail
 export LC_ALL=C
 src=$(mktemp -d)
 dst=$(mktemp -d)
-trap &#39;for p in &quot;$dst&quot; &quot;$src&quot;; do if mountpoint -q &quot;$p&quot;; then umount &quot;$p&quot;; fi; rmdir &quot;$p&quot;; done&#39; EXIT
-mount -t ext4 -o loop,ro,noload optimized.img &quot;$src&quot;
-features=$(dumpe2fs -h optimized.img 2&gt;/dev/null | sed -n &#39;s/^Filesystem features:[[:space:]]*//p&#39; | tr &#39; &#39; &#39;,&#39;)
-test -n &quot;$features&quot;
+trap 'for p in "$dst" "$src"; do if mountpoint -q "$p"; then umount "$p"; fi; rmdir "$p"; done' EXIT
+mount -t ext4 -o loop,ro,noload optimized.img "$src"
+features=$(dumpe2fs -h optimized.img 2&gt;/dev/null | sed -n 's/^Filesystem features:[[:space:]]*//p' | tr ' ' ',')
+test -n "$features"
 (set -o noclobber; : &gt; rebuilt.img)
 truncate -s 1468006400 rebuilt.img
 mke2fs -t ext4 -b 4096 -I 256 -N 8192 -m 0 -L system \
-  -O &quot;none,$features&quot; -E lazy_itable_init=0,root_owner=0:0 \
-  -d &quot;$src&quot; rebuilt.img 358400
+  -O "none,$features" -E lazy_itable_init=0,root_owner=0:0 \
+  -d "$src" rebuilt.img 358400
 e2fsck -fn rebuilt.img
-mount -t ext4 -o loop,ro,noload rebuilt.img &quot;$dst&quot;
+mount -t ext4 -o loop,ro,noload rebuilt.img "$dst"
 # Compare source and destination before unmounting.
-python3 verify_tree.py &quot;$src&quot; &quot;$dst&quot;
-umount &quot;$dst&quot;
-umount &quot;$src&quot;
+python3 verify_tree.py "$src" "$dst"
+umount "$dst"
+umount "$src"
 e2fsck -fn rebuilt.img
-sha256sum rebuilt.img</code></pre>
+sha256sum rebuilt.img</code></pre></div>
 <p><code>verify_tree.py</code> in this documentation package compares
 entry paths, modes, UID/GID, symlink targets, file SHA-256, extended
 attributes including SELinux and capabilities, special device numbers
@@ -665,7 +502,7 @@ loop</h3>
 <p>With the lower S109 vendor installed, the GSI booted far enough to
 start some services but did not finish Android startup. Logs repeatedly
 referenced a missing C++ HIDL symbol:</p>
-<pre class="text"><code>_ZN7android8hardware7details14gServiceSidMapE</code></pre>
+<div class="code-wrap"><div class="code-head"><span>Reference</span><button aria-label="Copy Reference block" class="control copy" type="button">Copy</button></div><pre class="text"><code>_ZN7android8hardware7details14gServiceSidMapE</code></pre></div>
 <p>Analysis of the actual vendor libraries using
 <code>readelf --dyn-syms --wide</code> found that the original S130
 <code>libhidltransport.so</code> exported that symbol, while the S109
@@ -685,8 +522,8 @@ logs included <code>android.hidl.memory@1.0-impl.so</code>,
 correct VNDK-SP 27 implementation but lacked an unversioned
 compatibility path required by the old vendor stack.</p>
 <p>The working repair creates:</p>
-<pre class="text"><code>/system/lib/vndk-sp/hw/android.hidl.memory@1.0-impl.so
-    -&gt; /system/lib/vndk-sp-27/hw/android.hidl.memory@1.0-impl.so</code></pre>
+<div class="code-wrap"><div class="code-head"><span>Reference</span><button aria-label="Copy Reference block" class="control copy" type="button">Copy</button></div><pre class="text"><code>/system/lib/vndk-sp/hw/android.hidl.memory@1.0-impl.so
+    -&gt; /system/lib/vndk-sp-27/hw/android.hidl.memory@1.0-impl.so</code></pre></div>
 <p>Apply on an offline copy of the rebuilt image, not on the live phone.
 The script <code>patch_image.py</code> supplied with this package
 reproduces this link and preserves the relevant SELinux labels, then
@@ -712,10 +549,8 @@ initial configuration. This change alone did not solve the issue.</p>
 <p>Next, the stock and PHH init definitions declared a STREAM socket.
 The actual Android 10 framework bytecode used a reserved
 <code>adbd</code> LocalSocket with SEQPACKET framing. Android 10's
-upstream <a
-href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">init
-service definition</a> and <a
-href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">framework
+upstream <a href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">init
+service definition</a> and <a href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">framework
 implementation</a> corroborate this. Changing the socket type alone was
 insufficient. A competing stock service could be stopped while the
 replacement still ran, leaving the shared authentication pathname
@@ -750,10 +585,10 @@ candidate</h3>
 <p>From the repository directory, with the unmodified
 <code>rebuilt.img</code> created in Section 5.3, use your independently
 verified rebuilt SHA-256:</p>
-<pre class="bash"><code># First compare the rebuilt tree and confirm e2fsck -fn is clean.
+<div class="code-wrap"><div class="code-head"><span>Bash / Linux</span><button aria-label="Copy Bash / Linux block" class="control copy" type="button">Copy</button></div><pre class="bash"><code># First compare the rebuilt tree and confirm e2fsck -fn is clean.
 sha256sum rebuilt.img
 # Replace VERIFIED_REBUILT_SHA256 with that verified 64-character digest.
-sudo python3 patch_image.py rebuilt.img candidate.img --sha256 VERIFIED_REBUILT_SHA256</code></pre>
+sudo python3 patch_image.py rebuilt.img candidate.img --sha256 VERIFIED_REBUILT_SHA256</code></pre></div>
 <p>The script never flashes a device. It copies the input, verifies the
 source remains intact and performs a read-only filesystem check. The
 changes are three new filesystem entries (<code>lib/vndk-sp</code>,
@@ -770,11 +605,11 @@ disposable copy.</p>
 <p>When Android fully boots, unlock the phone, turn on Developer options
 and USB debugging, and connect the trusted PC. ADB on the tested Windows
 host worked with the legacy backend:</p>
-<pre class="powershell"><code>$env:ADB_USB_LEGACY = &#39;1&#39;
-$env:ADB_LIBUSB = &#39;0&#39;
+<div class="code-wrap"><div class="code-head"><span>PowerShell</span><button aria-label="Copy PowerShell block" class="control copy" type="button">Copy</button></div><pre class="powershell"><code>$env:ADB_USB_LEGACY = '1'
+$env:ADB_LIBUSB = '0'
 .\adb.exe kill-server
 .\adb.exe start-server
-.\adb.exe devices -l</code></pre>
+.\adb.exe devices -l</code></pre></div>
 <p>If the server was not running, the initial <code>kill-server</code>
 connection refusal is not a fault. Approve the RSA fingerprint shown on
 your phone only if you recognise the computer. If no prompt appears, try
@@ -782,15 +617,15 @@ toggling USB debugging off/on, revoke previous authorisations if
 appropriate, and reconnect. Do not disable ADB security. If it remains
 unauthorized, collect diagnostics instead of repeatedly flashing
 blindly.</p>
-<pre class="powershell"><code>.\adb.exe shell getprop sys.boot_completed
+<div class="code-wrap"><div class="code-head"><span>PowerShell</span><button aria-label="Copy PowerShell block" class="control copy" type="button">Copy</button></div><pre class="powershell"><code>.\adb.exe shell getprop sys.boot_completed
 .\adb.exe shell id
 .\adb.exe shell getprop ro.adb.secure
 .\adb.exe shell getprop ro.secure
 .\adb.exe shell getprop ro.debuggable
 .\adb.exe shell getprop init.svc.adbd
 .\adb.exe shell getprop init.svc.adbd_system
-.\adb.exe shell getenforce</code></pre>
-<table>
+.\adb.exe shell getenforce</code></pre></div>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Test</th>
@@ -831,7 +666,7 @@ blindly.</p>
 <td><code>Enforcing</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The shell may be denied permission to list
 <code>/dev/socket/adbd</code>; that alone is not a failure. Reboot with
 <code>adb reboot</code>, unlock after boot, and repeat
@@ -845,7 +680,7 @@ those are not established here. Disable USB debugging when not
 required.</p>
 <h2 id="7-troubleshooting-and-rollback">7. Troubleshooting and
 rollback</h2>
-<table>
+<div aria-label="Scrollable data table" class="table-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Symptom</th>
@@ -892,7 +727,7 @@ Ctrl+C. Redact serials, host keys and private paths before sharing.</td>
 supported, up-to-date certified device.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>If the custom system cannot boot, restore the original system with
 the known-compatible fastboot procedure or the device's documented stock
 recovery route. If boot or vendor have been changed, restore only the
@@ -931,18 +766,14 @@ upload the source-only package files to the repository root, then use
 <strong>Settings → Pages → Build and deployment → Deploy from a branch →
 main → /(root)</strong>. This package includes <code>index.html</code>
 as a self-contained offline/web version. GitHub will provide the Pages
-URL after deployment. See <a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">publishing
+URL after deployment. See <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">publishing
 source instructions</a>. No account or repository is created by this
 documentation.</p>
 <p>The 1.367 GiB final image fits under GitHub Releases' per-asset limit
 of 2 GiB, but is inappropriate for normal Git commits or a Pages site
-(<a
-href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
-<a
-href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
-files</a>, <a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
+(<a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
+<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
+files</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
 limits</a>). Size eligibility is not redistribution permission. Do not
 upload the GApps binary unless licensing and privacy issues are
 resolved. If publishing a permitted binary later, use a tagged Release,
@@ -970,35 +801,34 @@ The engineering observations and recorded hashes come from the project's
 local build and device test logs, not from an upstream claim of Iris 51
 support. Public references checked 8 December 2026:</p>
 <ol type="1">
-<li><a
-href="https://developer.android.com/topic/generic-system-image">Android
+<li><a href="https://developer.android.com/topic/generic-system-image">Android
 GSI guidance</a> — architecture and vendor compatibility.</li>
 <li><a href="https://github.com/phhusson/treble_experimentations">PHH
 Treble project and build conventions</a> — upstream community work; see
-also <a
-href="https://github.com/phhusson/treble_experimentations/issues/2582">Binder
+also <a href="https://github.com/phhusson/treble_experimentations/issues/2582">Binder
 discussion</a>.</li>
-<li><a
-href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">Original
+<li><a href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">Original
 CAOS download</a> — v224 <code>arm-agN</code> archive.</li>
-<li><a
-href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">AOSP
+<li><a href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">AOSP
 Android 10 USB init configuration</a> — SEQPACKET socket.</li>
-<li><a
-href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">AOSP
+<li><a href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">AOSP
 AdbDebuggingManager implementation</a> — framework authentication
 socket.</li>
 <li><a href="https://www.android.com/gms/">Google Mobile Services</a> —
 licensing distinction from AOSP.</li>
-<li><a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub
-Pages publishing</a>, <a
-href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
-<a
-href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
-files</a> and <a
-href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub
+Pages publishing</a>, <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
+<a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
+files</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
 limits</a>.</li>
 </ol>
-</body>
+<footer class="footer"><span>CAOS Iris Edition · Community documentation</span><a href="#caos-iris-edition">Back to top ↑</a></footer><div aria-live="polite" class="status" id="copy-status" role="status"></div></main></div><script>
+(()=>{const root=document.documentElement,theme=document.getElementById('theme-toggle'),sidebar=document.getElementById('guide-sidebar'),toggle=document.querySelector('.nav-toggle');
+function syncTheme(){const dark=root.dataset.theme!=='light';theme.textContent=dark?'Light':'Dark';theme.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');document.querySelector('meta[name="theme-color"]').content=dark?'#10151c':'#f6f8fb'}syncTheme();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('iris-theme',root.dataset.theme)}catch(e){}syncTheme()});
+function setNav(open){sidebar.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}toggle.addEventListener('click',()=>setNav(!sidebar.classList.contains('open')));sidebar.addEventListener('click',e=>{if(e.target.closest('a')&&matchMedia('(max-width:900px)').matches)setNav(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open')){setNav(false);toggle.focus()}});
+const links=[...sidebar.querySelectorAll('a[href^="#"]')];const targets=links.map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);let pending=false;function active(){let current=targets[0];for(const entry of targets){if(entry[1].getBoundingClientRect().top<=120)current=entry;else break}if(current)for(const [a] of targets){if(a===current[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}pending=false}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(active)}},{passive:true});addEventListener('resize',active);active();
+async function copy(text){if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return}catch(e){}}const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();let ok=false;try{ok=document.execCommand('copy')}finally{area.remove()}if(!ok)throw Error('Clipboard unavailable')}
+for(const btn of document.querySelectorAll('.copy'))btn.addEventListener('click',async()=>{const pre=btn.closest('.code-wrap').querySelector('pre');try{await copy(pre.textContent);btn.textContent='Copied!';document.getElementById('copy-status').textContent='Code copied to clipboard'}catch(e){btn.textContent='Select code';document.getElementById('copy-status').textContent='Copy unavailable. Select and copy the code manually.';const selection=getSelection();if(selection){const range=document.createRange();range.selectNodeContents(pre);selection.removeAllRanges();selection.addRange(range)}}setTimeout(()=>btn.textContent='Copy',1800)});
+})();
+</script></body>
 </html>
