@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CAOS Iris Edition | Technical Guide</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{color-scheme:light dark}body{font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:1050px;margin:auto;padding:36px 24px;color:#17212a;background:#fff}h1{font-size:2.4rem;line-height:1.12;color:#174a59;letter-spacing:-.04em}h2{border-top:1px solid #dce5e8;padding-top:1.2em;margin-top:2.3em;color:#174a59;font-size:1.65rem}h3{margin-top:1.7em;color:#274b58;font-size:1.22rem}a{color:#006b91;overflow-wrap:anywhere}code{font-size:.88em;overflow-wrap:anywhere}pre{background:#f4f7f8;border:1px solid #dce5e8;border-radius:7px;padding:16px;overflow:auto;line-height:1.5;white-space:pre-wrap;word-break:break-word}pre code{font-size:.83rem}blockquote{border-left:4px solid #bf7825;background:#fff8ed;padding:12px 18px;margin-left:0;margin-right:0}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.92rem}th,td{text-align:left;padding:9px 12px;border:1px solid #dce5e8;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf2f4}tr:nth-child(even){background:#f8fafb}nav#TOC{border:1px solid #dce5e8;border-radius:8px;padding:16px 20px;background:#f8fafb}nav#TOC ul{padding-left:1.3em}nav#TOC li{margin:.2em 0}header{margin-bottom:1.5em}strong{font-weight:650} @media(prefers-color-scheme:dark){body{background:#182127;color:#e2e9ec}h1,h2,h3{color:#a9dce7}a{color:#8fd3ea}pre,nav#TOC,tr:nth-child(even),th{background:#25333c;border-color:#42545c}td,h2{border-color:#42545c}blockquote{background:#362b1f;border-color:#e2ac69}} @media print{body{font-size:10pt;max-width:none;padding:0;background:white;color:#111}pre{white-space:pre-wrap;overflow:visible}h2,h3{break-after:avoid}tr{break-inside:avoid}a{color:#111}nav#TOC{break-after:page} }
+
+  </style>
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#caos-iris-edition" id="toc-caos-iris-edition">CAOS Iris
+Edition</a>
+<ul>
+<li><a href="#1-project-overview" id="toc-1-project-overview">1. Project
+overview</a></li>
+<li><a href="#2-compatibility-and-prerequisites"
+id="toc-2-compatibility-and-prerequisites">2. Compatibility and
+prerequisites</a></li>
+<li><a href="#3-upstream-image-and-build-identity"
+id="toc-3-upstream-image-and-build-identity">3. Upstream image and build
+identity</a></li>
+<li><a href="#4-installing-the-already-prepared-image"
+id="toc-4-installing-the-already-prepared-image">4. Installing the
+already prepared image</a></li>
+<li><a
+href="#5-engineering-reconstruction-from-upstream-to-the-repaired-gsi"
+id="toc-5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
+Engineering reconstruction: from upstream to the repaired GSI</a></li>
+<li><a href="#6-post-installation-tests"
+id="toc-6-post-installation-tests">6. Post-installation tests</a></li>
+<li><a href="#7-troubleshooting-and-rollback"
+id="toc-7-troubleshooting-and-rollback">7. Troubleshooting and
+rollback</a></li>
+<li><a href="#8-publishing-this-work" id="toc-8-publishing-this-work">8.
+Publishing this work</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="caos-iris-edition">CAOS Iris Edition</h1>
+<p><strong>Android 10 on the Lava Iris 51 — installation, recovery and
+engineering notes</strong></p>
+<p>Unofficial device adaptation of CAOS v224 / PHH Treble GSI. Revision
+1.0 · 8 December 2026. Validated on one Lava Iris 51 using its original
+S130 boot and vendor firmware. This is a community documentation
+project, not an official Lava, Google, CAOS or PHH release.</p>
+<blockquote>
+<p><strong>Read this first.</strong> Flashing can erase data, cause a
+boot loop or make a phone unusable. This is a legacy Android 10 build
+with an October 2020 security patch level, not a currently maintained or
+security-certified ROM. Do not use it for sensitive banking or
+confidential work on the assumption that working ADB or SELinux means it
+is secure. Only experiment on a device you own and can restore. Never
+use another owner's boot-chain, modem/NV, persist or userdata dumps. Do
+not disable authentication or verification to force compatibility. This
+documentation distributes no ROM binaries, Google apps or personal
+device backups.</p>
+</blockquote>
+<h2 id="1-project-overview">1. Project overview</h2>
+<p>The goal was to make a low-memory Lava Iris 51 usable with Android
+10, standard Google apps (not Android Go), functional video playback and
+properly authenticated USB debugging. The original CAOS GSI was too
+large for the phone's system partition. After rebuilding the filesystem,
+the old vendor firmware caused a linker failure; once corrected, YouTube
+and ADB required additional compatibility repairs.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Problem</th>
+<th>Working approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GSI too large</td>
+<td>Removed four selected applications and rebuilt a 1,400 MiB
+filesystem while verifying its contents and metadata.</td>
+</tr>
+<tr class="even">
+<td>Boot loop with S109 vendor</td>
+<td>Restored the device's own original S130 boot/vendor combination; the
+S130 HIDL library exported the missing symbol.</td>
+</tr>
+<tr class="odd">
+<td>YouTube decoder failure / green video</td>
+<td>Added a labelled symbolic link to the existing VNDK-SP 27 HIDL
+memory implementation.</td>
+</tr>
+<tr class="even">
+<td>ADB stuck at <code>unauthorized</code></td>
+<td>Enabled RSA authentication from startup, used a SEQPACKET socket and
+repaired the lifecycle of the replacement ADB service.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="verified-outcomes">Verified outcomes</h3>
+<ul>
+<li>Android 10 booted on the tested Iris 51.</li>
+<li>YouTube playback was confirmed after the final ADB repair.</li>
+<li>The normal RSA fingerprint prompt appeared and the owner approved
+it.</li>
+<li>ADB reported <code>device</code>; <code>adb shell id</code> returned
+UID 2000 (<code>shell</code>).</li>
+<li><code>ro.adb.secure=1</code>, <code>ro.secure=1</code>,
+<code>ro.debuggable=0</code>; SELinux reported
+<code>Enforcing</code>.</li>
+<li>Original <code>adbd</code> service stopped and
+<code>adbd_system</code> ran. ADB remained usable after a normal
+reboot.</li>
+<li>Standard Google apps were retained; no root was added by the final
+repair.</li>
+</ul>
+<p>These are results from one device, not a full hardware, security,
+battery, telephony, app compatibility or USB mode certification. The
+image was not tested on every firmware revision, every USB mode, or
+other phone models. The modified image does not preserve the upstream
+image's cryptographic signature; a checksum is not a signature or proof
+of verified boot. Some PHH startup properties report a simulated device
+state, so reported lock/verified-boot properties alone are not proof of
+hardware enforcement.</p>
+<h2 id="2-compatibility-and-prerequisites">2. Compatibility and
+prerequisites</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Tested configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Device</td>
+<td>Lava Iris 51 (<code>iris51</code>)</td>
+</tr>
+<tr class="even">
+<td>SoC / kernel</td>
+<td>Spreadtrum/UNISOC SC7731E family; Linux 4.4.83,
+<code>armv7l</code></td>
+</tr>
+<tr class="odd">
+<td>RAM / advertised storage</td>
+<td>1 GB / 8 GB</td>
+</tr>
+<tr class="even">
+<td>Original Android</td>
+<td>8.1.0, S130 <code>LAVA_iris51_1_8_S130_INT_20J20</code>, build
+42209</td>
+</tr>
+<tr class="odd">
+<td>Vendor</td>
+<td>S130, VNDK 27</td>
+</tr>
+<tr class="even">
+<td>GSI</td>
+<td>CAOS v224, Android 10 / API 29, <code>arm-agN</code></td>
+</tr>
+<tr class="odd">
+<td>CPU / Binder</td>
+<td>ARM32; Binder32-class image (inferred from the successful
+<code>arm</code> variant, not independently measured from the kernel
+config)</td>
+</tr>
+<tr class="even">
+<td>Layout</td>
+<td>Legacy A-only, non-system-as-root (non-SAR), separate physical
+system and vendor partitions</td>
+</tr>
+<tr class="odd">
+<td>System partition</td>
+<td>1,468,006,400 bytes (1,400 MiB)</td>
+</tr>
+<tr class="even">
+<td>Vendor partition</td>
+<td>314,572,800 bytes (300 MiB)</td>
+</tr>
+<tr class="odd">
+<td>Host tools used</td>
+<td>Windows PowerShell 5.1, ADB 37.0.3, fastboot 28.0.1-4986621, Ubuntu
+under WSL, e2fsprogs 1.47.2</td>
+</tr>
+</tbody>
+</table>
+<p>The original device returned <code>ro.treble.enabled=true</code>. The
+image's <code>arm</code> designation is distinct from the
+<code>a64</code> designation used for ARM32 userspace with Binder64.
+Also distinguish A-only slots from the non-SAR filesystem layout: they
+are not universally synonymous. The GSI contains a legacy non-SAR
+filesystem; do not choose a variant solely by the existence or absence
+of A/B slots. See <a
+href="https://developer.android.com/topic/generic-system-image">Android
+GSI documentation</a> and <a
+href="https://github.com/phhusson/treble_experimentations">PHH's build
+conventions</a>.</p>
+<p><strong>Other phones:</strong> a matching ARM32/Binder32/non-SAR
+layout, Treble support, VNDK compatibility and sufficient system
+capacity are only screening criteria. The vendor HIDL interfaces,
+kernel, USB init and boot policy must also match. An ARM32/Binder64 or
+ARM64 device needs a different GSI variant; A/B or SAR devices need a
+different installation layout. Treat all other models and firmware
+revisions as untested. Do not flash Iris 51 stock firmware on another
+device.</p>
+<h3 id="read-only-preflight-on-the-original-os">Read-only preflight on
+the original OS</h3>
+<p>Enable Developer options and USB debugging using the phone's normal
+settings; unlock it and approve the computer's RSA fingerprint. Connect
+only the target device. In a PowerShell window in your own
+platform-tools directory:</p>
+<pre class="powershell"><code>.\adb.exe devices -l
+.\adb.exe shell getprop ro.product.device
+.\adb.exe shell getprop ro.build.display.id
+.\adb.exe shell getprop ro.vendor.build.fingerprint
+.\adb.exe shell getprop ro.product.cpu.abilist
+.\adb.exe shell uname -m
+.\adb.exe shell getprop ro.treble.enabled
+.\adb.exe shell getprop ro.vndk.version
+.\adb.exe shell getprop ro.boot.slot_suffix
+.\adb.exe shell getprop ro.build.system_root_image
+.\adb.exe shell cat /proc/mounts
+.\adb.exe shell cat /proc/partitions</code></pre>
+<p>Some properties may be blank on older Android releases. Confirm
+partition capacity using the actual partition map or a trusted stock
+firmware configuration; <code>df</code> reports filesystem capacity, not
+physical partition size. If supported by the device, inspect the kernel
+configuration for <code>CONFIG_ANDROID_BINDER_IPC_32BIT</code> (for
+example, <code>adb shell zcat /proc/config.gz</code>); absence of that
+file or setting is not conclusive on an old vendor kernel. If the device
+cannot be matched with confidence, stop rather than guessing.</p>
+<h3 id="recovery-readiness">Recovery readiness</h3>
+<p>Before proceeding, have a full personal backup, a charged battery,
+reliable USB cable and device-specific stock firmware/recovery method.
+Keep your original boot, system, vendor, recovery and device-specific
+calibration/NV backups offline. The original S130 readback and the lower
+S109 PAC were retained privately in this project. UpgradeDownload
+R27.23.1902 successfully performed a full S109 restore in an earlier
+recovery incident, but S109's vendor was incompatible with this GSI.
+Full stock restore may erase data and repartition the device. Stock boot
+images are signed; avoid editing them. On this particular device the
+bootloader accepted fastboot system writes, even though unlock commands
+returned <code>Not implement</code>. This is not an unlock method for
+other devices; stop if the device does not legitimately permit flashing.
+Do not bypass a locked bootloader.</p>
+<h2 id="3-upstream-image-and-build-identity">3. Upstream image and build
+identity</h2>
+<p>The upstream file is <a
+href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">CAOS
+v224 <code>caos-v224-201029-arm-agN.img.xz</code></a>, from eremitein's
+October 2020 TrebleGSI release. The original file used in this project
+was 580,961,272 bytes. Its recorded SHA-256 was:</p>
+<pre class="text"><code>f192f36fc39e711fd1fad67fb956bc971b2d821bd5b90ce4cad1588ba68cd8d8</code></pre>
+<p>The final image was renamed and verified on 8 December 2026:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Final local filename</td>
+<td><code>CAOS_Iris51_Android10_Final.img</code></td>
+</tr>
+<tr class="even">
+<td>Previous build filename</td>
+<td><code>CAOS_v224_ADBLifecycleRepair.img</code></td>
+</tr>
+<tr class="odd">
+<td>Exact size</td>
+<td>1,468,006,400 bytes (1,400 MiB; 1.367 GiB)</td>
+</tr>
+<tr class="even">
+<td>SHA-256</td>
+<td><code>68594b1726cd6950188fe64b308611c59cb9144b365085289302ae3d452bb2e0</code></td>
+</tr>
+<tr class="odd">
+<td>Filesystem</td>
+<td>ext4 features, without journal; 4 KiB blocks</td>
+</tr>
+<tr class="even">
+<td>Distribution</td>
+<td>Private reference image; no public binary download is supplied</td>
+</tr>
+</tbody>
+</table>
+<p>The checksum identifies the tested file, not every equivalent
+rebuild. New filesystem UUIDs, inode allocation and timestamps can cause
+different hashes. Record the SHA-256 of every new build and test it
+separately. The source archive is linked, not redistributed here. The
+archive's hash is from the original project log, not a new download
+performed for this guide.</p>
+<h2 id="4-installing-the-already-prepared-image">4. Installing the
+already prepared image</h2>
+<p>This procedure is for the validated Iris 51 S130 configuration and a
+locally obtained, verified final image. If you do not have that image,
+see Section 5 for reconstruction. The publication package does not
+include it. Do not use a similarly named image from an untrusted
+mirror.</p>
+<ol type="1">
+<li>Confirm your backups and S130 firmware. If restoring stock first,
+verify your own exact firmware; do not blindly write raw NV, userdata,
+bootloader or vbmeta partitions. A verified stock restore and boot test
+are prerequisites if you have been experimenting with incompatible
+firmware.</li>
+<li>In Windows, use the version of fastboot that has been tested on the
+device (28.0.1-4986621 in this case). The modern fastboot version was
+problematic with the legacy bootloader. Keep the required DLLs next to
+the executable. Put the verified image in the working directory.</li>
+<li>Enter the bootloader through the normal device mechanism. If
+authorized ADB already works, <code>adb reboot bootloader</code> is
+appropriate. Otherwise use the manufacturer's recovery/bootloader
+procedure. Run <code>fastboot devices</code>; make sure the one
+connected device is yours. Capacity queries may be blank on this model:
+use the preflight partition check rather than assuming a blank response
+proves capacity.</li>
+<li>Run the following PowerShell block only after confirming the exact
+model, firmware and capacity. It checks the image and writes
+<strong>system only</strong>. Replace the example fastboot path if your
+installation differs. Do not run it on a different model.</li>
+</ol>
+<pre class="powershell"><code>&amp; {
+    $ErrorActionPreference = &#39;Stop&#39;
+    $FB = &#39;.\legacy-fastboot\platform-tools\fastboot.exe&#39;
+    $Image = &#39;.\CAOS_Iris51_Android10_Final.img&#39;
+    $Hash = &#39;68594b1726cd6950188fe64b308611c59cb9144b365085289302ae3d452bb2e0&#39;
+    if ((Get-Item -LiteralPath $Image).Length -ne 1468006400) {
+        throw &#39;Unexpected image size.&#39;
+    }
+    if ((Get-FileHash -LiteralPath $Image -Algorithm SHA256).Hash -ne $Hash) {
+        throw &#39;Image checksum mismatch.&#39;
+    }
+    $Version = &amp; $FB --version
+    if ($LASTEXITCODE -ne 0 -or ($Version -join &quot;`n&quot;) -notmatch &#39;28\.0\.1-4986621&#39;) {
+        throw &#39;Expected tested fastboot version.&#39;
+    }
+    $Devices = @(&amp; $FB devices | Where-Object { $_ -match &#39;^\S+\s+fastboot\s*$&#39; })
+    if ($Devices.Count -ne 1) { throw &#39;Connect exactly one fastboot device.&#39; }
+    $Serial = ($Devices[0] -split &#39;\s+&#39;)[0]
+    Write-Host &quot;Target: $Serial (verify this is your Iris 51)&quot;
+    if ((Read-Host &#39;Type FLASH IRIS51 after verifying S130 and backups&#39;) -cne &#39;FLASH IRIS51&#39;) { return }
+    &amp; $FB -s $Serial -S 64M flash system $Image
+    if ($LASTEXITCODE -ne 0) { throw &#39;Flash failed; do not reboot blindly.&#39; }
+    &amp; $FB -s $Serial reboot
+    if ($LASTEXITCODE -ne 0) { throw &#39;Reboot command failed.&#39; }
+}</code></pre>
+<p>The old fastboot client may print
+<code>Invalid sparse file format at header magic</code> as it converts a
+raw image into sparse chunks. In the recorded successful flash all 22
+chunks returned <code>OKAY</code> and the final command exited
+successfully. A warning is not a reason to ignore a failed write. For a
+<strong>clean first installation</strong>, enter stock recovery and
+perform a factory reset only after backing up all data; the reset
+destroys local app data. The final incremental ADB repair was tested
+without wiping userdata. Do not format arbitrary partitions or install a
+patched boot image as part of this procedure.</p>
+<h2
+id="5-engineering-reconstruction-from-upstream-to-the-repaired-gsi">5.
+Engineering reconstruction: from upstream to the repaired GSI</h2>
+<p>This is a reconstruction recipe from the recorded successful
+workflow, not a newly executed end-to-end build. Run the stages on
+copies of files in a dedicated Linux workspace (Ubuntu/WSL with
+loop-mount support, Python 3, <code>xz</code>, <code>simg2img</code>,
+<code>e2fsprogs</code>, <code>readelf</code>). Use adequate free disk
+space (the project held more than 12 GiB of intermediates). All mount
+commands below target <strong>image files</strong>, never a physical
+disk. Work as an administrator of your own Linux environment, not as
+root on the phone. Never mount an untrusted image on a production
+machine. Unmount all images on failure and do not flash partial
+outputs.</p>
+<h3 id="51-expand-the-image-and-inspect-it">5.1 Expand the image and
+inspect it</h3>
+<p>In a fresh Linux working directory containing the upstream
+archive:</p>
+<pre class="bash"><code>set -euo pipefail
+export LC_ALL=C
+xz -t caos-v224-201029-arm-agN.img.xz
+sha256sum caos-v224-201029-arm-agN.img.xz
+# Compare against the recorded upstream SHA-256 in Section 3.
+# Use a fresh directory; do not overwrite existing images.
+xz -dc caos-v224-201029-arm-agN.img.xz &gt; source.sparse.img
+file source.sparse.img
+# The actual tested archive expanded to an Android sparse image.
+simg2img source.sparse.img source.raw.img
+file source.raw.img
+e2fsck -fn source.raw.img
+dumpe2fs -h source.raw.img</code></pre>
+<p>Recorded sparse output: 1,673,298,176 bytes. Expanded raw output:
+1,697,873,920 bytes; the ext4 filesystem had 407,958 blocks of 4,096
+bytes. The expanded file included trailing data beyond the filesystem. A
+simple resize was not enough: the source's minimum resize geometry
+remained larger than the Iris 51 partition even after the four app
+removals. The rebuild below intentionally creates a new filesystem
+rather than retaining the old trailing signature/padding.</p>
+<h3 id="52-reduce-the-filesystem-footprint">5.2 Reduce the filesystem
+footprint</h3>
+<p>Make a working copy of the raw image. Mount only that copy RW. Remove
+the following four directories after confirming they exist within the
+mounted image; do not remove the host's <code>/product</code> or
+<code>/system</code> directories.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Relative directory</th>
+<th>Removed app</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>product/priv-app/Velvet</code></td>
+<td>Google Search / Assistant</td>
+</tr>
+<tr class="even">
+<td><code>product/app/GoogleTTS</code></td>
+<td>Google text-to-speech</td>
+</tr>
+<tr class="odd">
+<td><code>product/app/talkback</code></td>
+<td>TalkBack accessibility service</td>
+</tr>
+<tr class="even">
+<td><code>product/priv-app/AndroidAutoStub</code></td>
+<td>Android Auto stub</td>
+</tr>
+</tbody>
+</table>
+<p>Approximately 208 MiB was removed. TalkBack and Google TTS are
+accessibility functions: this particular size-reduction profile is
+inappropriate if the intended user relies on them. A different debloat
+profile would require rebuilding and re-testing. Keep Play Store, Play
+Services, Google Services Framework, the dialler, contacts, keyboard,
+launcher, SystemUI and framework files. No Go apps were substituted.</p>
+<pre class="bash"><code># Run in a fresh work directory as root; source.raw.img is kept intact.
+set -euo pipefail
+work=optimized.img
+test ! -e &quot;$work&quot;
+cp --sparse=always source.raw.img &quot;$work&quot;
+mnt=$(mktemp -d)
+trap &#39;if mountpoint -q &quot;$mnt&quot;; then umount &quot;$mnt&quot;; fi; rmdir &quot;$mnt&quot;&#39; EXIT
+mount -t ext4 -o loop,rw &quot;$work&quot; &quot;$mnt&quot;
+for p in product/priv-app/Velvet product/app/GoogleTTS \
+         product/app/talkback product/priv-app/AndroidAutoStub; do
+    test -d &quot;$mnt/$p&quot; &amp;&amp; test ! -L &quot;$mnt/$p&quot;
+    case &quot;$(realpath &quot;$mnt/$p&quot;)&quot; in &quot;$mnt&quot;/*) ;; *) exit 1;; esac
+done
+for p in product/priv-app/Velvet product/app/GoogleTTS \
+         product/app/talkback product/priv-app/AndroidAutoStub; do
+    rm -rf -- &quot;$mnt/$p&quot;
+done
+sync
+umount &quot;$mnt&quot;
+e2fsck -fn &quot;$work&quot;</code></pre>
+<p>The tested optimized filesystem contained 349,263 used blocks out of
+407,958. <code>resize2fs -P</code> still estimated a minimum of 393,320
+blocks (above the 358,400-block target), so a geometry rebuild was used.
+Keep the source backup until final runtime verification.</p>
+<h3 id="53-rebuild-to-the-physical-system-partition-size">5.3 Rebuild to
+the physical system partition size</h3>
+<p>The original procedure mounted the optimized source read-only and
+used <code>mke2fs -d</code> to construct a fresh ext4 filesystem from
+its contents. These are the key recorded commands, with portable paths.
+Do not flash until the metadata comparison described below passes.</p>
+<pre class="bash"><code>set -euo pipefail
+export LC_ALL=C
+src=$(mktemp -d)
+dst=$(mktemp -d)
+trap &#39;for p in &quot;$dst&quot; &quot;$src&quot;; do if mountpoint -q &quot;$p&quot;; then umount &quot;$p&quot;; fi; rmdir &quot;$p&quot;; done&#39; EXIT
+mount -t ext4 -o loop,ro,noload optimized.img &quot;$src&quot;
+features=$(dumpe2fs -h optimized.img 2&gt;/dev/null | sed -n &#39;s/^Filesystem features:[[:space:]]*//p&#39; | tr &#39; &#39; &#39;,&#39;)
+test -n &quot;$features&quot;
+(set -o noclobber; : &gt; rebuilt.img)
+truncate -s 1468006400 rebuilt.img
+mke2fs -t ext4 -b 4096 -I 256 -N 8192 -m 0 -L system \
+  -O &quot;none,$features&quot; -E lazy_itable_init=0,root_owner=0:0 \
+  -d &quot;$src&quot; rebuilt.img 358400
+e2fsck -fn rebuilt.img
+mount -t ext4 -o loop,ro,noload rebuilt.img &quot;$dst&quot;
+# Compare source and destination before unmounting.
+python3 verify_tree.py &quot;$src&quot; &quot;$dst&quot;
+umount &quot;$dst&quot;
+umount &quot;$src&quot;
+e2fsck -fn rebuilt.img
+sha256sum rebuilt.img</code></pre>
+<p><code>verify_tree.py</code> in this documentation package compares
+entry paths, modes, UID/GID, symlink targets, file SHA-256, extended
+attributes including SELinux and capabilities, special device numbers
+and hardlink groups. It is a portable reconstruction of the recorded
+comparison, not a fresh test against the original ROM. It ignores
+timestamps and the filesystem-generated <code>lost+found</code>
+directory; the project did not establish timestamp equivalence. The test
+on the original rebuild reported 4,652 compared entries, 4,652 SELinux
+labels, three capability attributes, zero missing/extra/different
+entries and identical hardlink groups. The result used 349,404 of
+358,400 blocks and had 8,996 free blocks (35.14 MiB). The
+<code>file</code> tool may label this filesystem as ext2 because it has
+no journal; its extents and actual feature flags identify its ext4-style
+layout. Do not add unrelated filesystem features that the legacy kernel
+may not support.</p>
+<h3 id="54-resolve-the-vendor-boot-loop">5.4 Resolve the vendor boot
+loop</h3>
+<p>With the lower S109 vendor installed, the GSI booted far enough to
+start some services but did not finish Android startup. Logs repeatedly
+referenced a missing C++ HIDL symbol:</p>
+<pre class="text"><code>_ZN7android8hardware7details14gServiceSidMapE</code></pre>
+<p>Analysis of the actual vendor libraries using
+<code>readelf --dyn-syms --wide</code> found that the original S130
+<code>libhidltransport.so</code> exported that symbol, while the S109
+library did not. The tested solution was to use the device's own S130
+vendor image and original boot firmware. This restored boot completion
+and eliminated the observed repeated missing-symbol errors. There were
+still some early service errors in the log; this is not a claim of
+perfect HAL compatibility. Do not transplant individual vendor libraries
+or stock partitions from a different phone. Use a device-specific stock
+restore process if you do not already have the matching original
+firmware.</p>
+<h3 id="55-repair-video-playback">5.5 Repair video playback</h3>
+<p>The legacy hardware decoder failed allocating shared-memory buffers;
+logs included <code>android.hidl.memory@1.0-impl.so</code>,
+<code>Could not fetch mapper for ashmem shared memory</code>, and
+<code>OMX.sprd.h264.decoder</code>. The Android 10 system contained the
+correct VNDK-SP 27 implementation but lacked an unversioned
+compatibility path required by the old vendor stack.</p>
+<p>The working repair creates:</p>
+<pre class="text"><code>/system/lib/vndk-sp/hw/android.hidl.memory@1.0-impl.so
+    -&gt; /system/lib/vndk-sp-27/hw/android.hidl.memory@1.0-impl.so</code></pre>
+<p>Apply on an offline copy of the rebuilt image, not on the live phone.
+The script <code>patch_image.py</code> supplied with this package
+reproduces this link and preserves the relevant SELinux labels, then
+applies the secure ADB configuration described below. It refuses an
+existing output and requires the caller to supply the input image
+checksum. The resulting candidate still requires hardware testing; do
+not assume other decoder failures share this cause.</p>
+<h3 id="56-repair-adb-authentication-without-adding-root">5.6 Repair ADB
+authentication without adding root</h3>
+<p>The first observed failure was a successful USB connection followed
+by <code>unauthorized</code>. Recreating Windows ADB keys and revoking
+authorisations did not solve it. The host trace showed the phone sending
+an AUTH token, the host replying with a signature, a further challenge
+and the host sending its RSA public key. The phone did not display the
+expected fingerprint dialog. The ordinary Developer options confirmation
+dialogs still worked.</p>
+<p>Offline inspection found that <code>build.prop</code> (two
+occurrences) and <code>etc/prop.default</code> (one occurrence)
+originally set <code>ro.adb.secure=0</code>. The PHH secure-mode startup
+script later set it to <code>1</code> and restarted <code>adbd</code>.
+Starting with authentication already enabled removes an inconsistent
+initial configuration. This change alone did not solve the issue.</p>
+<p>Next, the stock and PHH init definitions declared a STREAM socket.
+The actual Android 10 framework bytecode used a reserved
+<code>adbd</code> LocalSocket with SEQPACKET framing. Android 10's
+upstream <a
+href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">init
+service definition</a> and <a
+href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">framework
+implementation</a> corroborate this. Changing the socket type alone was
+insufficient. A competing stock service could be stopped while the
+replacement still ran, leaving the shared authentication pathname
+missing or otherwise unusable. The previous diagnostic reported the
+replacement running but no socket visible to the terminal app (its
+access was restricted, so that result alone was not conclusive). The
+final service lifecycle change was the successful intervention; the
+precise timing of every internal failure was not directly traced.</p>
+<p>The working init configuration, recovered from the actual repair
+builder, is supplied as <code>patches/adbd.rc</code>. It uses the
+existing system ADB binary, SELinux domain and system-owned
+<code>seqpacket</code> socket. After boot completion, for ten
+ADB-enabled USB modes it stops a running/restarting stock daemon,
+<strong>restarts</strong> the system daemon when the original stops, and
+starts it if stopped. For non-ADB modes it stops the replacement.
+Restarting, rather than simply starting, was the key change intended to
+recreate the shared socket after stock service cleanup. All ten modes
+are configured; only the reported normal USB debugging flow was actually
+tested.</p>
+<p>The patch deliberately retains the PHH secure marker and startup
+script, native ADB binary, framework, SELinux policy, and SystemUI. It
+never installs <code>su</code>, changes root privileges, preauthorises
+unknown computers, disables RSA or modifies the signed boot image. The
+original repair used <code>debugfs</code> to replace
+<code>/etc/init/adbd.rc</code> offline and checked the resulting file
+contents, owner, mode and SELinux label. The reconstruction script
+instead edits the existing inode in a mounted image and checks its
+metadata; this is a new implementation of the same changes, not the
+exact historical builder execution.</p>
+<h3 id="57-create-the-combined-candidate">5.7 Create the combined
+candidate</h3>
+<p>From the repository directory, with the unmodified
+<code>rebuilt.img</code> created in Section 5.3, use your independently
+verified rebuilt SHA-256:</p>
+<pre class="bash"><code># First compare the rebuilt tree and confirm e2fsck -fn is clean.
+sha256sum rebuilt.img
+# Replace VERIFIED_REBUILT_SHA256 with that verified 64-character digest.
+sudo python3 patch_image.py rebuilt.img candidate.img --sha256 VERIFIED_REBUILT_SHA256</code></pre>
+<p>The script never flashes a device. It copies the input, verifies the
+source remains intact and performs a read-only filesystem check. The
+changes are three new filesystem entries (<code>lib/vndk-sp</code>,
+<code>lib/vndk-sp/hw</code>, and the symlink) and three existing files
+(<code>build.prop</code>, <code>etc/prop.default</code>,
+<code>etc/init/adbd.rc</code>). The candidate is a new image with a new
+checksum; the exact historical final hash need not match. Review and
+validate the candidate using the checklist below before adapting the
+install block to that candidate's independently recorded hash. For the
+exact historical image, use Section 4 unchanged. The scripts in this
+package are untested on the original source image here; verify them on a
+disposable copy.</p>
+<h2 id="6-post-installation-tests">6. Post-installation tests</h2>
+<p>When Android fully boots, unlock the phone, turn on Developer options
+and USB debugging, and connect the trusted PC. ADB on the tested Windows
+host worked with the legacy backend:</p>
+<pre class="powershell"><code>$env:ADB_USB_LEGACY = &#39;1&#39;
+$env:ADB_LIBUSB = &#39;0&#39;
+.\adb.exe kill-server
+.\adb.exe start-server
+.\adb.exe devices -l</code></pre>
+<p>If the server was not running, the initial <code>kill-server</code>
+connection refusal is not a fault. Approve the RSA fingerprint shown on
+your phone only if you recognise the computer. If no prompt appears, try
+toggling USB debugging off/on, revoke previous authorisations if
+appropriate, and reconnect. Do not disable ADB security. If it remains
+unauthorized, collect diagnostics instead of repeatedly flashing
+blindly.</p>
+<pre class="powershell"><code>.\adb.exe shell getprop sys.boot_completed
+.\adb.exe shell id
+.\adb.exe shell getprop ro.adb.secure
+.\adb.exe shell getprop ro.secure
+.\adb.exe shell getprop ro.debuggable
+.\adb.exe shell getprop init.svc.adbd
+.\adb.exe shell getprop init.svc.adbd_system
+.\adb.exe shell getenforce</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Expected on the tested final configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>adb devices -l</code></td>
+<td><code>device</code> after normal authorisation</td>
+</tr>
+<tr class="even">
+<td><code>sys.boot_completed</code></td>
+<td><code>1</code></td>
+</tr>
+<tr class="odd">
+<td><code>id</code></td>
+<td><code>uid=2000(shell)</code>; not root</td>
+</tr>
+<tr class="even">
+<td><code>ro.adb.secure</code> / <code>ro.secure</code></td>
+<td><code>1</code> / <code>1</code></td>
+</tr>
+<tr class="odd">
+<td><code>ro.debuggable</code></td>
+<td><code>0</code></td>
+</tr>
+<tr class="even">
+<td><code>init.svc.adbd</code></td>
+<td><code>stopped</code></td>
+</tr>
+<tr class="odd">
+<td><code>init.svc.adbd_system</code></td>
+<td><code>running</code></td>
+</tr>
+<tr class="even">
+<td><code>getenforce</code></td>
+<td><code>Enforcing</code></td>
+</tr>
+</tbody>
+</table>
+<p>The shell may be denied permission to list
+<code>/dev/socket/adbd</code>; that alone is not a failure. Reboot with
+<code>adb reboot</code>, unlock after boot, and repeat
+<code>adb devices -l</code>, <code>adb shell id</code>,
+<code>getprop ro.adb.secure</code> and <code>getenforce</code>. Test
+video and sound in YouTube. These passed in the project. Also
+independently test calls/SMS, mobile data, Wi-Fi, camera, microphone,
+storage/MTP, Bluetooth, charging, suspend, screen lock, accessibility,
+and repeated USB reconnects before relying on the device; results for
+those are not established here. Disable USB debugging when not
+required.</p>
+<h2 id="7-troubleshooting-and-rollback">7. Troubleshooting and
+rollback</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Fastboot not detected</td>
+<td>Check the cable, drivers, bootloader mode and tool version. Do not
+issue a write until the correct target is identified.</td>
+</tr>
+<tr class="even">
+<td>Image too large</td>
+<td>Compare exact partition bytes and filesystem geometry. Do not
+repartition to force a fit.</td>
+</tr>
+<tr class="odd">
+<td>Stuck on boot logo / boot animation</td>
+<td>Verify S130 boot/vendor compatibility; use stock recovery and
+backups. Check logcat if authorized ADB is available. Do not repeatedly
+flash unrelated partitions.</td>
+</tr>
+<tr class="even">
+<td>Missing HIDL symbol</td>
+<td>Inspect vendor version and actual symbols with <code>readelf</code>;
+restore your matching stock vendor rather than mixing versions
+blindly.</td>
+</tr>
+<tr class="odd">
+<td>Green video / media decoder error</td>
+<td>Check the actual OMX/HIDL logs and link target; other decoder faults
+may require a different fix.</td>
+</tr>
+<tr class="even">
+<td>ADB unauthorized</td>
+<td>Check normal approval flow and
+<code>ADB_TRACE=auth,transport,usb,packets</code>; stop tracing with
+Ctrl+C. Redact serials, host keys and private paths before sharing.</td>
+</tr>
+<tr class="odd">
+<td>Bank or payment app rejects device</td>
+<td>Do not spoof integrity or disable its security checks. Use a
+supported, up-to-date certified device.</td>
+</tr>
+</tbody>
+</table>
+<p>If the custom system cannot boot, restore the original system with
+the known-compatible fastboot procedure or the device's documented stock
+recovery route. If boot or vendor have been changed, restore only the
+matching verified stock images required for your own device. Full PAC
+restoration is a last resort and may wipe/repartition. The S109 PAC was
+a proven emergency recovery option on the tested unit, not a compatible
+baseline for this particular GSI. Never share or flash someone else's
+NV, modem calibration, persist, identity or userdata partitions. If you
+cannot establish a safe recovery route, do not flash in the first
+place.</p>
+<h2 id="8-publishing-this-work">8. Publishing this work</h2>
+<p>Start with a public GitHub repository named <code>caos-iris51</code>
+or <code>caos-iris-edition</code>. The repository should contain this
+README, the documentation HTML, scripts, patch configuration and a
+compatibility/testing record, not the original device dumps or a
+complete GApps ROM. You can also link the repository from a
+device-specific XDA or Android development forum post. Request testers
+to report exact model, vendor build, architecture, partition layout and
+pass/fail results without private identifiers.</p>
+<p>Google Mobile Services is separate from AOSP and licensed by Google
+(<a href="https://www.android.com/gms/">official GMS information</a>).
+The tested image includes proprietary Google components. Availability of
+an upstream community build does not establish your right to
+redistribute its binaries or to publish OEM firmware. <strong>Publish
+documentation, your own scripts and patch configuration first.</strong>
+Link the original project instead of rehosting its binaries; verify
+upstream terms, applicable notices, source obligations and
+redistribution permissions before publishing any binary. An
+independently tested vanilla/AOSP-only edition is another possible
+future project, but no such edition was built or validated here. Credit
+CAOS and PHH; preserve any applicable upstream notices and choose a
+licence only for material you have the right to license. No project-wide
+license is asserted by this draft.</p>
+<p>GitHub supports a public README without a web server. For a website,
+upload the source-only package files to the repository root, then use
+<strong>Settings → Pages → Build and deployment → Deploy from a branch →
+main → /(root)</strong>. This package includes <code>index.html</code>
+as a self-contained offline/web version. GitHub will provide the Pages
+URL after deployment. See <a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">publishing
+source instructions</a>. No account or repository is created by this
+documentation.</p>
+<p>The 1.367 GiB final image fits under GitHub Releases' per-asset limit
+of 2 GiB, but is inappropriate for normal Git commits or a Pages site
+(<a
+href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
+<a
+href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
+files</a>, <a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
+limits</a>). Size eligibility is not redistribution permission. Do not
+upload the GApps binary unless licensing and privacy issues are
+resolved. If publishing a permitted binary later, use a tagged Release,
+a SHA-256 checksum file, exact device prerequisites and a clearly
+labelled experimental support matrix.</p>
+<h3 id="suggested-release-notes--forum-introduction">Suggested release
+notes / forum introduction</h3>
+<blockquote>
+<p>CAOS Iris Edition documents a community adaptation of CAOS v224
+(Android 10) for the Lava Iris 51 with S130 vendor firmware. The project
+fits the ROM into the 1,400 MiB system partition, resolves a legacy HIDL
+video playback issue, and restores normal RSA-authenticated ADB using a
+corrected init socket/service lifecycle. Validated on one Iris 51,
+including a reboot and YouTube playback. The published repository
+contains documentation and patches only; other models and firmware
+builds remain untested. Follow the recovery and licensing notes before
+experimenting.</p>
+</blockquote>
+<h3 id="acknowledgements-and-references">Acknowledgements and
+references</h3>
+<p>Credit to eremitein (CAOS/TrebleGSI), Pierre-Hugues Husson / phhusson
+and the PHH Treble project, the Android Open Source Project
+contributors, and the Iris 51 owner who performed the device testing.
+The engineering observations and recorded hashes come from the project's
+local build and device test logs, not from an upstream claim of Iris 51
+support. Public references checked 8 December 2026:</p>
+<ol type="1">
+<li><a
+href="https://developer.android.com/topic/generic-system-image">Android
+GSI guidance</a> — architecture and vendor compatibility.</li>
+<li><a href="https://github.com/phhusson/treble_experimentations">PHH
+Treble project and build conventions</a> — upstream community work; see
+also <a
+href="https://github.com/phhusson/treble_experimentations/issues/2582">Binder
+discussion</a>.</li>
+<li><a
+href="https://sourceforge.net/projects/treblerom/files/CAOS/2020.10.29/caos-v224-201029-arm-agN.img.xz/download">Original
+CAOS download</a> — v224 <code>arm-agN</code> archive.</li>
+<li><a
+href="https://android.googlesource.com/platform/system/core/+/refs/heads/android10-dev/rootdir/init.usb.rc">AOSP
+Android 10 USB init configuration</a> — SEQPACKET socket.</li>
+<li><a
+href="https://android.googlesource.com/platform/frameworks/base/+/5fc73bcc5d414b9b25ec3e34f9220486bae7e0d0/services/core/java/com/android/server/adb/AdbDebuggingManager.java">AOSP
+AdbDebuggingManager implementation</a> — framework authentication
+socket.</li>
+<li><a href="https://www.android.com/gms/">Google Mobile Services</a> —
+licensing distinction from AOSP.</li>
+<li><a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub
+Pages publishing</a>, <a
+href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">Releases</a>,
+<a
+href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">large
+files</a> and <a
+href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
+limits</a>.</li>
+</ol>
+</body>
+</html>

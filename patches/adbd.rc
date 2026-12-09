@@ -1,0 +1,160 @@
+# Iris 51: post-boot secure ADB handoff; retain packet framing.
+service adbd_system /system/bin/adbd --root_seclabel=u:r:su:s0
+    class core
+    socket adbd seqpacket 660 system system
+    disabled
+    seclabel u:r:adbd:s0
+
+on property:sys.boot_completed=1 && property:sys.usb.config=adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mtp,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mtp,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mtp,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mtp,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=ptp,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=ptp,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=ptp,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=ptp,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=rndis,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=rndis,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=rndis,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=rndis,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=midi,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=midi,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=midi,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=midi,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=audio_source,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=audio_source,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=audio_source,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=audio_source,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,audio_source,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,audio_source,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,audio_source,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=accessory,audio_source,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=cdrom,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=cdrom,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=cdrom,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=cdrom,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mass_storage,adb && property:init.svc.adbd=running
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mass_storage,adb && property:init.svc.adbd=restarting
+    stop adbd
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mass_storage,adb && property:init.svc.adbd=stopped
+    restart adbd_system
+
+on property:sys.boot_completed=1 && property:sys.usb.config=mass_storage,adb && property:init.svc.adbd=stopped && property:init.svc.adbd_system=stopped
+    start adbd_system
+
+on property:sys.usb.config=none
+    stop adbd_system
+
+on property:sys.usb.config=mtp
+    stop adbd_system
+
+on property:sys.usb.config=ptp
+    stop adbd_system
+
+on property:sys.usb.config=rndis
+    stop adbd_system
+
+on property:sys.usb.config=midi
+    stop adbd_system
+
+on property:sys.usb.config=accessory
+    stop adbd_system
+
+on property:sys.usb.config=audio_source
+    stop adbd_system
+
+on property:sys.usb.config=accessory,audio_source
+    stop adbd_system
+
+on property:sys.usb.config=cdrom
+    stop adbd_system
+
+on property:sys.usb.config=mass_storage
+    stop adbd_system
+
+on property:sys.usb.config=vser
+    stop adbd_system
+

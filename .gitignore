@@ -1,0 +1,15 @@
+# Keep private firmware, dumps, keys and logs out of the public repository.
+*.img
+*.img.*
+*.pac
+*.xz
+*.bin
+*.apk
+*.log
+*.zip
+*.flag
+*.dat
+*.pem
+*.key
+adbkey*
+__pycache__/
